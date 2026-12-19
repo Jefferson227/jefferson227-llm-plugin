@@ -2,6 +2,10 @@
 
 Every pull request adds a section here, newest first. The format is described in the [README](README.md#changing-this-repository).
 
+## [0.3.0] - 2026-12-19
+### Added
+- A `SessionStart` hook that loads the Orchid instructions, with the `[no-agent]` opt-out.
+
 ## [0.2.0] - 2026-12-18
 ### Added
 - Agents `crew227:solene`, `crew227:deyvin` and `crew227:dede`.
