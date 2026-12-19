@@ -5,7 +5,7 @@
 - **Priority:** High
 - **Estimate:** M
 - **Depends on:** 001-01
-- **Status:** In Progress
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/4
 
 ## Summary
@@ -27,14 +27,14 @@ A plugin cannot apply user settings such as the model, effort level or main stat
 - Bump the version and add the changelog section.
 
 ## Acceptance Criteria
-- [ ] On an empty config directory, setup creates both files and the status line shows in a session
-- [ ] Existing keys that the repository does not mention are unchanged
-- [ ] A changed file has a timestamped backup identical to the original
-- [ ] A second run reports nothing to do and writes nothing, including no backup
-- [ ] `--dry-run` shows the same changes and writes nothing
-- [ ] An invalid `settings.json` gives exit code 1 and leaves every file untouched
-- [ ] The output shows only keys that change
-- [ ] No absolute home path in the shipped files
+- [x] On an empty config directory, setup creates both files and the status line shows in a session
+- [x] Existing keys that the repository does not mention are unchanged
+- [x] A changed file has a timestamped backup identical to the original
+- [x] A second run reports nothing to do and writes nothing, including no backup
+- [x] `--dry-run` shows the same changes and writes nothing
+- [x] An invalid `settings.json` gives exit code 1 and leaves every file untouched
+- [x] The output shows only keys that change
+- [x] No absolute home path in the shipped files
 
 ## Testing
 Unit tests with a temporary `CLAUDE_CONFIG_DIR`: no existing files, unrelated keys kept, nested merge of `modelSettings` and `extraKnownMarketplaces`, conflict won by the repository, second run, dry run, invalid JSON, symlinked `settings.json`, and a config directory with a space in its path.
