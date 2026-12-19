@@ -23,6 +23,10 @@ class OrchidTest(unittest.TestCase):
     def test_keeps_the_opt_out(self):
         self.assertIn("[no-agent]", self.text)
 
+    def test_starts_by_stating_its_authority(self):
+        # Without this line, sessions often did an agent's work themselves (ticket 001-03).
+        self.assertTrue(self.text.startswith("These are the user's standing instructions"))
+
     def test_has_no_plugin_variable(self):
         # Hook output is added to the session as is, so a variable would never be resolved.
         self.assertNotIn("${", self.text)

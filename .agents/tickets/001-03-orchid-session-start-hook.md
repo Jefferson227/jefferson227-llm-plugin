@@ -5,7 +5,7 @@
 - **Priority:** High
 - **Estimate:** S
 - **Depends on:** 001-02
-- **Status:** In Progress
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/3
 
 ## Summary
@@ -26,11 +26,23 @@ Plugins do not load a `CLAUDE.md`, so the Orchid instructions need another way i
 
 ## Acceptance Criteria
 Checked with `claude --plugin-dir . --setting-sources project`, so the original `CLAUDE.md` is not loaded:
-- [ ] Asked who it is, the session answers as Orchid
-- [ ] A request to a crew member starts the matching `crew227:` agent
-- [ ] The same question with `[no-agent]` is answered as plain Claude, and the next prompt without the tag is answered as Orchid
-- [ ] Orchid is still active after `/clear` and after `/compact`
-- [ ] A crew agent reports no instruction telling it to be Orchid
+- [x] Asked who it is, the session answers as Orchid
+- [x] A request to a crew member starts the matching `crew227:` agent
+- [x] The same question with `[no-agent]` is answered as plain Claude, and the next prompt without the tag is answered as Orchid
+- [x] Orchid is still active after `/clear` and after `/compact`
+- [x] A crew agent reports no instruction telling it to be Orchid
 
 ## Testing
 Unit tests: `hooks/orchid.md` is below 10,000 characters, contains `[no-agent]`, contains no `${`, and every `crew227:<name>` in it matches an agent or skill in the repository. The manual checks go in the PR description.
+
+## Implementation Notes (Developer)
+- **One addition to the text:** `hooks/orchid.md` starts with a sentence saying that these are the user's standing instructions, equivalent to a user-level `CLAUDE.md`. This is the risk from spec section 10: with a plain copy, the session answered as Orchid but often did an agent's work itself. Asked on Opus for a full code review of the last commit, it started `crew227:deyvin` in:
+
+  | How the text was loaded | Runs that delegated |
+  |---|---|
+  | As a project `CLAUDE.md` | 6 of 6 |
+  | By the hook, plain copy | 1 of 7 |
+  | By the hook, with the sentence | 8 of 8 (3 of them with a draft wording) |
+
+  The routing rules are unchanged. Ticket 001-06 should expect this sentence when it compares the files.
+- The second and fourth acceptance criteria were checked with the sentence in place. `[no-agent]` also kept a full code review from being delegated (2 of 2 runs).
