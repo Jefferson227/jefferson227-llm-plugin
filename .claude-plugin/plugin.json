@@ -1,0 +1,9 @@
+{
+  "name": "crew227",
+  "version": "0.1.0",
+  "description": "A crew of Claude Code agents, their skills and shared settings, carried across machines.",
+  "author": {
+    "name": "Jefferson227"
+  },
+  "repository": "https://github.com/Jefferson227/jefferson227-llm-plugin"
+}
