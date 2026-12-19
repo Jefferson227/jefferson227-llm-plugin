@@ -34,14 +34,37 @@ claude plugin marketplace add Jefferson227/jefferson227-llm-plugin
 claude plugin install crew227@jefferson227
 ```
 
+Then apply the [shared settings](machine/settings.json) and the status line, which a plugin cannot do by itself. Run this from a normal terminal, and look at the dry run first:
+
+```bash
+python3 ~/.claude/plugins/marketplaces/jefferson227/scripts/setup.py --dry-run
+python3 ~/.claude/plugins/marketplaces/jefferson227/scripts/setup.py
+```
+
 Restart Claude Code afterwards.
 
+Setup merges the shared settings into `~/.claude/settings.json` and copies the status line script to `~/.claude/statusline-command.sh`. Shared values win over the machine's values, and other settings stay as they are. The status line also needs `jq`.
+
+If you use `CLAUDE_CONFIG_DIR`, setup changes that directory instead, and the commands above start with it in place of `~/.claude`.
+
+### Undo setup
+
+Setup backs up every file it changes, next to the original, and prints the commands that restore them. For example:
+
+```bash
+cp ~/.claude/settings.json.crew227-<YYYYMMDD-HHMMSS>.bak ~/.claude/settings.json
+```
+
 ## Update
+
+Setup turns on auto-update for this marketplace, so merged changes arrive by themselves. To update right away:
 
 ```bash
 claude plugin marketplace update jefferson227
 claude plugin update crew227@jefferson227
 ```
+
+Run setup again when the changelog says that the shared settings or the status line changed.
 
 ## Changing this repository
 
@@ -52,7 +75,7 @@ claude plugin update crew227@jefferson227
    - **major** for a breaking change, such as a renamed agent
    - **minor** for a new or changed component
    - **patch** for fixes, documentation and CI
-3. Add a section for that version at the top of `CHANGELOG.md`:
+3. Add a section for that version at the top of `CHANGELOG.md`. Say so when setup must be run again:
 
    ```markdown
    ## [0.2.0] - 2026-12-20
