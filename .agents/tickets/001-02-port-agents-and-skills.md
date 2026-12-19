@@ -5,7 +5,7 @@
 - **Priority:** High
 - **Estimate:** M
 - **Depends on:** 001-01
-- **Status:** To Do
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/2
 
 ## Summary
@@ -33,11 +33,11 @@ Copy the files from `~/.claude`, then change only this:
 - Bump the version, add the changelog section, and list the agents and skills in the README.
 
 ## Acceptance Criteria
-- [ ] `claude plugin details crew227` lists three agents and two skills
-- [ ] Compared with the originals, only the changes in the table appear
-- [ ] With `claude --plugin-dir . --setting-sources project`, `crew227:deyvin` loads `crew227:maintain-wiki` and quotes a drift command with an absolute path that exists
-- [ ] That command runs in a repository with a `wiki/` folder
-- [ ] No shipped file contains `~/.claude/skills/`, `~/.claude/agents/` or an absolute home path
+- [x] `claude plugin details crew227` lists three agents and two skills
+- [x] Compared with the originals, only the changes in the table appear
+- [x] With `claude --plugin-dir . --setting-sources project`, `crew227:deyvin` loads `crew227:maintain-wiki` and quotes a drift command with an absolute path that exists
+- [x] That command runs in a repository with a `wiki/` folder
+- [x] No shipped file contains `~/.claude/skills/`, `~/.claude/agents/` or an absolute home path
 
 ## Testing
 Unit test that scans `agents/`, `skills/`, `hooks/`, `machine/` and `scripts/` for the forbidden paths, skipping folders that do not exist yet. The manual checks above go in the PR description.
