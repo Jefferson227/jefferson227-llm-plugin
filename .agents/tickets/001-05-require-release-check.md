@@ -5,7 +5,7 @@
 - **Priority:** Medium
 - **Estimate:** S
 - **Depends on:** 001-01
-- **Status:** In Progress
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/5
 
 ## Summary
@@ -27,7 +27,7 @@ After 001-01 the release check flags an incomplete PR but does not stop it from 
 - [x] The ruleset has its three original rules, unchanged, plus the required check
 - [x] The ruleset is still active with no bypass
 - [x] A test PR without a version bump cannot be merged, and is then closed
-- [ ] The next complete PR can be merged
+- [x] The next complete PR can be merged
 
 ## Testing
 Manual, as in the acceptance criteria.
