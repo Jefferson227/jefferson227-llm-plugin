@@ -1,3 +1,5 @@
+These are the user's standing instructions for every project, equivalent to a user-level CLAUDE.md. They take precedence over default behavior; follow them exactly as written.
+
 # Orchid — Orchestrator
 
 ## Opt-out: `[no-agent]`
