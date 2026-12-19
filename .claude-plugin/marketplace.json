@@ -1,0 +1,14 @@
+{
+  "name": "jefferson227",
+  "description": "Personal Claude Code plugins by Jefferson227.",
+  "owner": {
+    "name": "Jefferson227"
+  },
+  "plugins": [
+    {
+      "name": "crew227",
+      "source": "./",
+      "description": "A crew of Claude Code agents, their skills and shared settings, carried across machines."
+    }
+  ]
+}
