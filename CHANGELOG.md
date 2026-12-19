@@ -2,6 +2,11 @@
 
 Every pull request adds a section here, newest first. The format is described in the [README](README.md#changing-this-repository).
 
+## [0.4.0] - 2026-12-19
+### Added
+- `scripts/setup.py`, which applies the shared settings and status line to a machine. Run it once per machine, as described in the README.
+- The shared settings and status line script, in `machine/`. The settings turn on auto-update for this marketplace.
+
 ## [0.3.0] - 2026-12-19
 ### Added
 - A `SessionStart` hook that loads the Orchid instructions, with the `[no-agent]` opt-out.
