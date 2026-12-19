@@ -2,6 +2,12 @@
 
 Every pull request adds a section here, newest first. The format is described in the [README](README.md#changing-this-repository).
 
+## [0.2.0] - 2026-12-18
+### Added
+- Agents `crew227:solene`, `crew227:deyvin` and `crew227:dede`.
+- Skills `crew227:maintain-wiki` and `crew227:create-llm-wiki`.
+- A test that keeps paths from one machine out of the shipped files.
+
 ## [0.1.0] - 2026-12-18
 ### Added
 - Plugin and marketplace manifests, so `crew227@jefferson227` can be installed.
