@@ -4,9 +4,24 @@ The `crew227` plugin for Claude Code: my agents, skills and settings, shared acr
 
 The design and the work planned are in [`.agents/`](.agents/specs/001-crew227-plugin.md). Changes are listed in the [changelog](CHANGELOG.md).
 
+## What is inside
+
+Claude Code puts the plugin name in front of every agent and skill.
+
+| Agent | Role |
+|---|---|
+| `crew227:solene` | Solution Architect: designs, writes specs and tickets, publishes tickets as GitHub issues |
+| `crew227:deyvin` | Developer: implements tickets, reviews code, writes wiki pages |
+| `crew227:dede` | DevOps Engineer: deploys `main` and manages the cloud service |
+
+| Skill | Purpose |
+|---|---|
+| `crew227:maintain-wiki` | Keeps a repository's `wiki/` true to the code, with a drift check |
+| `crew227:create-llm-wiki` | Proposes and builds a `wiki/` for a repository that has none |
+
 ## Install
 
-Needs macOS or Linux, `git` and [Claude Code](https://code.claude.com/docs).
+Needs macOS or Linux, `git`, `python3` (3.9 or later) and [Claude Code](https://code.claude.com/docs).
 
 ```bash
 claude plugin marketplace add Jefferson227/jefferson227-llm-plugin
