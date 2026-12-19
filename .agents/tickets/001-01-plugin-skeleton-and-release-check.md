@@ -5,7 +5,7 @@
 - **Priority:** High
 - **Estimate:** M
 - **Depends on:** none
-- **Status:** In Progress
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/1
 
 ## Summary
@@ -29,12 +29,12 @@ Make the repository an installable, still empty, Claude Code plugin and marketpl
 - Include `.agents/` in this PR.
 
 ## Acceptance Criteria
-- [ ] `claude plugin validate --strict .` passes
-- [ ] From the PR branch, adding the marketplace by local path and installing `crew227@jefferson227` works in a temporary `CLAUDE_CONFIG_DIR`
-- [ ] `release-check` and `validate` run and pass on this PR
-- [ ] `check_release.py` fails, naming the problem, when the version is not raised, the changelog section is missing or empty, or the two versions differ
-- [ ] The README title and install commands use the current repository name
-- [ ] No email address, token or absolute home path in any committed file
+- [x] `claude plugin validate --strict .` passes
+- [x] From the PR branch, adding the marketplace by local path and installing `crew227@jefferson227` works in a temporary `CLAUDE_CONFIG_DIR`
+- [x] `release-check` and `validate` run and pass on this PR
+- [x] `check_release.py` fails, naming the problem, when the version is not raised, the changelog section is missing or empty, or the two versions differ
+- [x] The README title and install commands use the current repository name
+- [x] No email address, token or absolute home path in any committed file
 
 ## Testing
 Unit tests in `tests/` for `check_release.py`, using temporary git repositories: base without `plugin.json`, version raised, unchanged, lowered, `0.9.0` to `0.10.0`, malformed version, missing section, empty section, version set in `marketplace.json`.
