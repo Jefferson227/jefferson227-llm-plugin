@@ -19,6 +19,12 @@ Claude Code puts the plugin name in front of every agent and skill.
 | `crew227:maintain-wiki` | Keeps a repository's `wiki/` true to the code, with a drift check |
 | `crew227:create-llm-wiki` | Proposes and builds a `wiki/` for a repository that has none |
 
+### Orchid
+
+A `SessionStart` hook adds the Orchid instructions ([`hooks/orchid.md`](hooks/orchid.md)) to every session. Orchid reads each request, hands it to the right agent and reports back.
+
+Put `[no-agent]` anywhere in a prompt to have plain Claude answer it. The next prompt without the tag goes to Orchid again.
+
 ## Install
 
 Needs macOS or Linux, `git`, `python3` (3.9 or later) and [Claude Code](https://code.claude.com/docs).

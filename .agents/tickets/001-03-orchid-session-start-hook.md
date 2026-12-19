@@ -5,7 +5,7 @@
 - **Priority:** High
 - **Estimate:** S
 - **Depends on:** 001-02
-- **Status:** To Do
+- **Status:** In Progress
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/3
 
 ## Summary
