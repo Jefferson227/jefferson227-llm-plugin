@@ -2,6 +2,10 @@
 
 Every pull request adds a section here, newest first. The format is described in the [README](README.md#changing-this-repository).
 
+## [0.4.2] - 2026-12-20
+### Changed
+- The README explains when auto-update runs and how to load the new version. Nothing changes in the plugin itself.
+
 ## [0.4.1] - 2026-12-19
 ### Changed
 - `main` now requires a passing `release-check` and an up-to-date branch before a merge. Nothing changes in the plugin itself.
