@@ -5,7 +5,7 @@
 - **Priority:** Medium
 - **Estimate:** S
 - **Depends on:** 001-01
-- **Status:** To Do
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/5
 
 ## Summary
@@ -24,10 +24,14 @@ After 001-01 the release check flags an incomplete PR but does not stop it from 
 - There is no PR. The ticket's status change goes in with the next PR.
 
 ## Acceptance Criteria
-- [ ] The ruleset has its three original rules, unchanged, plus the required check
-- [ ] The ruleset is still active with no bypass
-- [ ] A test PR without a version bump cannot be merged, and is then closed
-- [ ] The next complete PR can be merged
+- [x] The ruleset has its three original rules, unchanged, plus the required check
+- [x] The ruleset is still active with no bypass
+- [x] A test PR without a version bump cannot be merged, and is then closed
+- [x] The next complete PR can be merged
 
 ## Testing
 Manual, as in the acceptance criteria.
+
+## Implementation Notes (Developer)
+- The blocked merge was shown with PR #11: `release-check` failed and GitHub reported the merge state `BLOCKED`, while `validate` passed. No merge was attempted. The PR was closed and its branch deleted.
+- To undo, remove the `required_status_checks` rule from the ruleset. The other rules are as they were.

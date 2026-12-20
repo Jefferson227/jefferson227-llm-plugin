@@ -97,7 +97,7 @@ Run setup again when the changelog says that the shared settings or the status l
    claude plugin validate --strict .
    ```
 
-6. Open the pull request.
+6. Open the pull request. GitHub only allows the merge when `release-check` passes and the branch is up to date with `main`. `validate` is advisory, because a new Claude Code release could break it.
 
 ### Keep private data out
 
