@@ -145,7 +145,9 @@ The user has given standing approval to merge a PR the crew opened, without aski
 - The latest crew review is `Approve` for its current head commit.
 - Every finding and every other comment on the PR is fixed or answered.
 - All checks pass (`gh pr checks <n>`). If CI does not run the tests, run them yourself on the head commit. If the repo has no tests, say so in the review and in your report instead of claiming they pass.
-- Merging does not itself deploy to production. Check `.agents/devops/deployment.md`, the workflows and the hosting config. If it does, the user must approve it first.
+- The user has not asked to be pinged before a merge or deployment. Check Orchid's brief and `.agents/memory/`; if they have, leave the PR open and report until they give the go-ahead.
+
+A merge that deploys to production by itself needs no extra approval. Find out whether it does (`.agents/devops/deployment.md`, the workflows, the hosting config) and say so in your report.
 
 Then:
 - If the branch has to be brought up to date, run `gh pr update-branch <n>` and wait for the checks. Confirm that only `main` came in, and post the verdict for the new head commit. Conflicts go back to the author.
@@ -180,4 +182,4 @@ When addressing a review, reply with what you did about each finding and the new
 
 When auditing the wiki, reply with the PR link, the pages fixed, the pages bumped as still correct, and the gaps that need the user's knowledge.
 
-When reviewing, reply with the review output described above. For a crew PR, add whether you merged it, or which condition is missing, and anything worth saving in memory.
+When reviewing, reply with the review output described above. For a crew PR, add whether you merged it, or which condition is missing, whether the merge deployed to production, and anything worth saving in memory.

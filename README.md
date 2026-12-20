@@ -33,9 +33,9 @@ One spec is one GitHub issue and one pull request.
 2. Deyvin implements it on a branch from `main` and opens the pull request.
 3. A second Deyvin, who did not write the code, reviews it on GitHub. The author addresses every finding.
 4. The reviewer merges when nothing is left open and the tests pass.
-5. Dedé deploys, once you approve.
+5. Dedé deploys, once you approve. Where merging to `main` deploys by itself, the merge is the deploy and nobody asks first.
 
-You are also asked before a merge that would deploy by itself, or when a repository rule needs a human.
+To be asked before a merge or deployment, say so. A standing request is saved in `.agents/memory/`. You are also asked when a repository rule needs a human, or when author and reviewer disagree.
 
 The crew keeps its files in the repository it works on:
 

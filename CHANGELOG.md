@@ -6,7 +6,7 @@ Every pull request adds a section here, newest first. The format is described in
 ### Added
 - Deyvin writes `CODE_STANDARDS.md` in a repository before changing its code, based on the existing code.
 - The whole crew shares short notes across sessions in `.agents/memory/`.
-- A Deyvin who did not write the code reviews each pull request the crew opens, and merges it when every finding is addressed and the tests pass. You are asked first when the merge would deploy by itself.
+- A Deyvin who did not write the code reviews each pull request the crew opens, and merges it when every finding is addressed and the tests pass. This includes merges that deploy by themselves, unless you asked to be pinged first.
 
 ### Changed
 - One spec is now one GitHub issue and one pull request. Solene's specs are shorter and written to be the issue text.
