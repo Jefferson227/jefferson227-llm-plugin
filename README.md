@@ -57,7 +57,9 @@ cp ~/.claude/settings.json.crew227-<YYYYMMDD-HHMMSS>.bak ~/.claude/settings.json
 
 ## Update
 
-Setup turns on auto-update for this marketplace, so merged changes arrive by themselves. To update right away:
+Setup turns on auto-update for this marketplace, but a merged change does not arrive immediately. In an interactive session, Claude Code [checks for updates](https://code.claude.com/docs/en/plugins/loading#when-auto-update-runs) after your first message, following a random delay of up to ten minutes. The new version then loads with `/reload-plugins` or the next time Claude Code starts.
+
+So send a message, keep the session open for more than ten minutes, then restart. To update right away instead, run these commands and restart:
 
 ```bash
 claude plugin marketplace update jefferson227

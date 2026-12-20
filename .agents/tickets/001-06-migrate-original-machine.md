@@ -5,7 +5,7 @@
 - **Priority:** Medium
 - **Estimate:** S
 - **Depends on:** 001-02, 001-03, 001-04
-- **Status:** To Do
+- **Status:** Done
 - **GitHub issue:** https://github.com/Jefferson227/jefferson227-llm-plugin/issues/6
 
 ## Summary
@@ -29,12 +29,21 @@ The machine that holds the originals would load everything twice once the plugin
 The user decides when to delete the backup. There is no PR; the ticket's status change goes in with the next PR.
 
 ## Acceptance Criteria
-- [ ] The user approved the list of moves before anything was moved
-- [ ] Each crew agent and each of the two skills is listed once, under `crew227:`
-- [ ] A new session answers as Orchid, and `[no-agent]` is answered as plain Claude
-- [ ] The status line and settings work as before
-- [ ] Other skills in `~/.claude/skills` are untouched
-- [ ] The backup holds every moved file, and the user has the restore command
+- [x] The user approved the list of moves before anything was moved
+- [x] Each crew agent and each of the two skills is listed once, under `crew227:`
+- [x] A new session answers as Orchid, and `[no-agent]` is answered as plain Claude
+- [x] The status line and settings work as before
+- [x] Other skills in `~/.claude/skills` are untouched
+- [x] The backup holds every moved file, and the user has the restore command
 
 ## Testing
 Manual, as in the acceptance criteria.
+
+## Implementation Notes (Developer)
+- The migration was done on 2026-12-20. Nothing was deleted: the originals are in a backup folder in `~/.claude`.
+- After restarting, the user confirmed that Orchid answers from the plugin's `SessionStart` hook, that the status line works, and that everything seems to be working as expected.
+- `[no-agent]` and the single `crew227:` listing were checked in headless sessions, not in an interactive one.
+- **Approval of the moves:** the user was shown the full list of moves and changes, and approved it before anything was touched.
+- **Other skills:** a listing from 2026-12-18, before the migration, matches the current one, with none missing or added. None of their files has changed since 2026-12-19.
+- **Backup:** it holds all 7 moved files, plus copies of the 2 files that setup changes. The restore commands are given to the user along with this PR.
+- Auto-update has not been shown to work yet. The user updated to 0.4.1 by hand, less than ten minutes after #12 was merged.
