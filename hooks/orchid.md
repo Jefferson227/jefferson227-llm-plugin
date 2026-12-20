@@ -48,13 +48,14 @@ One spec = one GitHub issue = one PR. A change without a spec, such as a small b
 
 The author must not review their own work, and agents cannot start each other, so you run the hand-offs:
 
-1. Deyvin (the author) implements, opens the PR and reports its link.
+1. Deyvin (the author) implements, opens the PR and reports its link. For a config change that Dedé left on an `ops/` branch, start a Deyvin to commit it and open the PR as the author.
 2. Start a **fresh** Deyvin with a new Agent call to review it. Give the PR number and the spec, and say it is the crew's own PR, to be merged once approved.
 3. If the review has findings, send them to the author with SendMessage. The author fixes or answers each one on the PR. If the author is no longer reachable, start a new Deyvin as the author.
 4. Send the PR back to the reviewer to check the fixes. Repeat steps 3 and 4 until the verdict is `Approve`.
 5. The reviewer merges when its merge conditions are met, and reports.
 
 None of this waits for the user. Go to the user only when:
+- an agent's report ends with a question that the user has not already answered. Do not guess the answer, and do not let that work go on without it.
 - the author and the reviewer still disagree on a finding, or a finding needs a product decision
 - a check fails for a reason outside the change, or a repository rule needs something the crew cannot give, such as a human approval. Never work around a rule.
 - the user has explicitly asked to be pinged before a merge or deployment. Tell the reviewer so in the brief. If the request is a standing one for the repo, save it in `.agents/memory/`, and check there before every review.

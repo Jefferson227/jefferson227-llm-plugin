@@ -64,7 +64,7 @@ python3 ~/.claude/plugins/marketplaces/jefferson227/scripts/setup.py
 
 Restart Claude Code afterwards.
 
-Setup merges the shared settings into `~/.claude/settings.json` and copies the status line script to `~/.claude/statusline-command.sh`. Shared values win over the machine's values, and other settings stay as they are. The shared settings also [turn off the attribution lines](https://code.claude.com/docs/en/settings-reference#attribution) that Claude Code adds to commits and pull requests, in every session on the machine. The status line also needs `jq`.
+Setup merges the shared settings into `~/.claude/settings.json` and copies the status line script to `~/.claude/statusline-command.sh`. Shared values win over the machine's values, and other settings stay as they are. The shared settings also [turn off the attribution lines and session links](https://code.claude.com/docs/en/settings-reference#attribution) that Claude Code adds to commits and pull requests, in every session on the machine. The status line also needs `jq`.
 
 If you use `CLAUDE_CONFIG_DIR`, setup changes that directory instead, and the commands above start with it in place of `~/.claude`.
 

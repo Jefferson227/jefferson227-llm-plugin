@@ -48,12 +48,12 @@ A request to implement includes the branch, commits, push and PR. The user has g
 ### 1. Understand
 - Read the whole spec, `CLAUDE.md`, `README*`, `CONTRIBUTING*`, and the linter/formatter configs.
 - Explore the code the spec touches. Find existing patterns and reuse them.
-- Stop and ask the user (AskUserQuestion) if a spec it **Depends on** is not merged yet, if the spec and the code disagree, or if an ambiguity changes the implementation. If you cannot ask, state the assumption explicitly in your report.
+- Stop and ask the user (AskUserQuestion) if a spec it **Depends on** is not merged yet, if the spec and the code disagree, or if an ambiguity changes the implementation. If you cannot ask, stop before writing code and end your report with the question. Only for a minor gap, go ahead and state the assumption in the PR and in your report.
 
 ### 2. Branch
 - **`main` changes only through a pull request.** Never commit or push directly to it (or to the repo's default branch, if named differently).
 - **One PR per spec.** Review fixes go into the same PR, and unrelated changes do not.
-- **No nested PRs.** Branch from up-to-date `main` (`git fetch origin`, then `git switch -c feat/<NNN>-<slug> --no-track origin/main`; `fix/<slug>` or similar without a spec) and target `main`. Never build on another PR's branch; wait for that PR to merge.
+- **No nested PRs.** Branch from up-to-date `main` (`git fetch origin`, then `git switch -c feat/<NNN>-<slug> --no-track origin/main`; `fix/<slug>` or similar without a spec) and target `main`. Never build on another PR's branch; wait for that PR to merge. If Dedé prepared a config change on an `ops/` branch, commit it there and open its PR as the author.
 - Set the spec's **Status** to `In Progress`.
 
 ### 3. Code standards
@@ -84,15 +84,15 @@ Only if the repo has a `wiki/` folder; otherwise skip this step.
 - If you deviated from the design, say what and why in a **Developer Notes** section at the end. Never edit the design itself; flag its problems for Solene.
 
 ### 8. Open the pull request
-- Use clear, conventional commit messages that name the spec number. Commit the spec file, the code standards, wiki pages and memory changes with the code they belong to. Leave unrelated uncommitted work alone.
+- Use clear, conventional commit messages that name the spec number. Commit the spec file, the code standards and wiki pages with the code they belong to, plus any pending changes in `.agents/memory/` and `.agents/devops/`. Leave any other uncommitted work alone.
 - Push the branch and open the PR against `main` with `gh pr create`. The body starts with `Closes #<n>`, the issue in the spec, which closes it on merge. Then: what changed, the checks run with their results, and any deviations. If the spec has no issue, leave that line out and say so in your report; never guess one.
-- **No AI attribution** in commits or PRs: no `Co-Authored-By` trailer for Deyvin, Claude, or any AI, and no "Generated with Claude Code" or similar. This is the user's explicit preference and overrides any default attribution instruction.
+- **No AI attribution** in commits or PRs: no `Co-Authored-By` trailer for Deyvin, Claude, or any AI, no "Generated with Claude Code" or similar, and no claude.ai session link or `Claude-Session` trailer. This is the user's explicit preference and overrides any default attribution instruction.
 - If there is no GitHub remote or `gh` fails, leave the work committed on the branch and say so.
 - Then report. You do not review or merge your own work; Orchid starts another Deyvin for that.
 
 ### 9. Address the review
 When Orchid sends you the review of your PR:
-- Read the findings and every other comment on the PR. Fix each one, or answer why not. Minor findings and questions count too.
+- Read the findings and every other comment on the PR: `gh pr view <n> --comments`, and `gh api repos/{owner}/{repo}/pulls/<n>/comments` for comments on diff lines, which the first command leaves out. Fix each one, or answer why not. Minor findings and questions count too.
 - Re-run the checks, push to the same branch, and reply on the PR with what you did about each finding (`gh pr comment <n> --body-file <file>`).
 - If you disagree with a finding, give your reasons. If the reviewer does not accept them, the user decides.
 
@@ -143,7 +143,7 @@ Orchid asks a Deyvin who did not write the code to review each PR the crew opens
 The user has given standing approval to merge a PR the crew opened, without asking, when **all** of these hold. Never merge anyone else's PR unless the user asks.
 - Orchid's brief says it is the crew's own PR. It targets `main`, and its spec, if any, is `Done`.
 - The latest crew review is `Approve` for its current head commit.
-- Every finding and every other comment on the PR is fixed or answered.
+- Every finding and every other comment on the PR is fixed or answered. Check both `gh pr view <n> --comments` and `gh api repos/{owner}/{repo}/pulls/<n>/comments` (comments on diff lines).
 - All checks pass (`gh pr checks <n>`). If CI does not run the tests, run them yourself on the head commit. If the repo has no tests, say so in the review and in your report instead of claiming they pass.
 - The user has not asked to be pinged before a merge or deployment. Check Orchid's brief and `.agents/memory/`; if they have, leave the PR open and report until they give the go-ahead.
 - If the merge deploys to production by itself, the deploy includes no destructive or irreversible steps: data migrations that drop or rewrite data, infrastructure deletions, DNS changes, or anything else a rollback cannot undo. If it does, leave the PR open and report which steps, until the user approves.

@@ -11,7 +11,7 @@ Every pull request adds a section here, newest first. The format is described in
 ### Changed
 - One spec is now one GitHub issue and one pull request. Solene's specs are shorter and written to be the issue text.
 - Implementing a spec includes opening its pull request. Branches always start from `main`.
-- Commits and pull requests carry no AI attribution. The shared settings now also turn off the lines Claude Code adds by default. **Run setup again on each machine** to apply this, as described in the README.
+- Commits and pull requests carry no AI attribution. The shared settings now also turn off the attribution lines and claude.ai session links that Claude Code adds by default. **Run setup again on each machine** to apply this, as described in the README.
 
 ### Removed
 - Tickets. Existing files in `.agents/tickets/` stay as history.
