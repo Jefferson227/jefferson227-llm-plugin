@@ -48,7 +48,7 @@ verified: 2026-12-13T15:40:00Z
 
 | Who | Job |
 |---|---|
-| Solene | Proposes the page structure; writes `wiki/index.md` and `wiki/AGENTS.md` when a wiki is created; fills **Documentation Impact** in tickets |
+| Solene | Proposes the page structure; writes `wiki/index.md` and `wiki/AGENTS.md` when a wiki is created; fills **Documentation Impact** in specs |
 | Deyvin | Writes and updates pages; keeps `index.md` current; checks docs in reviews; fixes drift |
 | Orchid | Routes documentation requests |
 

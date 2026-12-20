@@ -10,8 +10,8 @@ Claude Code puts the plugin name in front of every agent and skill.
 
 | Agent | Role |
 |---|---|
-| `crew227:solene` | Solution Architect: designs, writes specs and tickets, publishes tickets as GitHub issues |
-| `crew227:deyvin` | Developer: implements tickets, reviews code, writes wiki pages |
+| `crew227:solene` | Solution Architect: designs, writes specs, publishes each one as a GitHub issue |
+| `crew227:deyvin` | Developer: implements each spec in one pull request, reviews code, merges reviewed pull requests, writes wiki pages |
 | `crew227:dede` | DevOps Engineer: deploys `main` and manages the cloud service |
 
 | Skill | Purpose |
@@ -24,6 +24,27 @@ Claude Code puts the plugin name in front of every agent and skill.
 A `SessionStart` hook adds the Orchid instructions ([`hooks/orchid.md`](hooks/orchid.md)) to every session. Orchid reads each request, hands it to the right agent and reports back.
 
 Put `[no-agent]` anywhere in a prompt to have plain Claude answer it. The next prompt without the tag goes to Orchid again.
+
+### How a change moves
+
+One spec is one GitHub issue and one pull request.
+
+1. Solene writes the spec and publishes it as an issue. You approve it.
+2. Deyvin implements it on a branch from `main` and opens the pull request.
+3. A second Deyvin, who did not write the code, reviews it on GitHub. The author addresses every finding.
+4. The reviewer merges when nothing is left open and the tests pass.
+5. Dedé deploys, once you approve.
+
+You are also asked before a merge that would deploy by itself, or when a repository rule needs a human.
+
+The crew keeps its files in the repository it works on:
+
+| File | Content |
+|---|---|
+| `CODE_STANDARDS.md` | Standards for each language, written before the first code change and based on the existing code |
+| `.agents/specs/` | The specs |
+| `.agents/memory/` | Short notes shared by all agents across sessions |
+| `.agents/devops/` | Deployment profile and log |
 
 ## Install
 
@@ -70,9 +91,9 @@ Run setup again when the changelog says that the shared settings or the status l
 
 ## Changing this repository
 
-`main` only accepts pull requests. For each change:
+`main` only accepts pull requests, one per change. For each change:
 
-1. Create a branch.
+1. Create a branch from up-to-date `main`, never from another pull request's branch.
 2. Raise `version` in `.claude-plugin/plugin.json`, the only place it is set:
    - **major** for a breaking change, such as a renamed agent
    - **minor** for a new or changed component
@@ -99,7 +120,7 @@ Run setup again when the changelog says that the shared settings or the status l
    claude plugin validate --strict .
    ```
 
-6. Open the pull request. GitHub only allows the merge when `release-check` passes and the branch is up to date with `main`. `validate` is advisory, because a new Claude Code release could break it.
+6. Open the pull request. It is merged after a review with every concern addressed and the tests passing. GitHub only allows the merge when `release-check` passes and the branch is up to date with `main`. `validate` is advisory, because a new Claude Code release could break it.
 
 ### Keep private data out
 
