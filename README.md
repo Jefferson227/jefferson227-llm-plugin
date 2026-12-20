@@ -33,9 +33,9 @@ One spec is one GitHub issue and one pull request.
 2. Deyvin implements it on a branch from `main` and opens the pull request.
 3. A second Deyvin, who did not write the code, reviews it on GitHub. The author addresses every finding.
 4. The reviewer merges when nothing is left open and the tests pass.
-5. Dedé deploys, once you approve. Where merging to `main` deploys by itself, the merge is the deploy and nobody asks first.
+5. Dedé deploys, once you approve. Where merging to `main` deploys by itself, the merge is the deploy. You are asked first only if it would do something destructive or irreversible, such as a migration that drops data.
 
-To be asked before a merge or deployment, say so. A standing request is saved in `.agents/memory/`. You are also asked when a repository rule needs a human, or when author and reviewer disagree.
+To be asked before every merge or deployment, say so. A standing request is saved in `.agents/memory/`. You are also asked when a repository rule needs a human, or when author and reviewer disagree.
 
 The crew keeps its files in the repository it works on:
 
@@ -64,7 +64,7 @@ python3 ~/.claude/plugins/marketplaces/jefferson227/scripts/setup.py
 
 Restart Claude Code afterwards.
 
-Setup merges the shared settings into `~/.claude/settings.json` and copies the status line script to `~/.claude/statusline-command.sh`. Shared values win over the machine's values, and other settings stay as they are. The status line also needs `jq`.
+Setup merges the shared settings into `~/.claude/settings.json` and copies the status line script to `~/.claude/statusline-command.sh`. Shared values win over the machine's values, and other settings stay as they are. The shared settings also [turn off the attribution lines](https://code.claude.com/docs/en/settings-reference#attribution) that Claude Code adds to commits and pull requests, in every session on the machine. The status line also needs `jq`.
 
 If you use `CLAUDE_CONFIG_DIR`, setup changes that directory instead, and the commands above start with it in place of `~/.claude`.
 

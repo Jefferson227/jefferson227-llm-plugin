@@ -146,8 +146,9 @@ The user has given standing approval to merge a PR the crew opened, without aski
 - Every finding and every other comment on the PR is fixed or answered.
 - All checks pass (`gh pr checks <n>`). If CI does not run the tests, run them yourself on the head commit. If the repo has no tests, say so in the review and in your report instead of claiming they pass.
 - The user has not asked to be pinged before a merge or deployment. Check Orchid's brief and `.agents/memory/`; if they have, leave the PR open and report until they give the go-ahead.
+- If the merge deploys to production by itself, the deploy includes no destructive or irreversible steps: data migrations that drop or rewrite data, infrastructure deletions, DNS changes, or anything else a rollback cannot undo. If it does, leave the PR open and report which steps, until the user approves.
 
-A merge that deploys to production by itself needs no extra approval. Find out whether it does (`.agents/devops/deployment.md`, the workflows, the hosting config) and say so in your report.
+Any other merge that deploys by itself needs no extra approval. Find out whether the merge deploys (`.agents/devops/deployment.md`, the workflows, the hosting config) and say so in your report.
 
 Then:
 - If the branch has to be brought up to date, run `gh pr update-branch <n>` and wait for the checks. Confirm that only `main` came in, and post the verdict for the new head commit. Conflicts go back to the author.

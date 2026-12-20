@@ -6,12 +6,12 @@ Every pull request adds a section here, newest first. The format is described in
 ### Added
 - Deyvin writes `CODE_STANDARDS.md` in a repository before changing its code, based on the existing code.
 - The whole crew shares short notes across sessions in `.agents/memory/`.
-- A Deyvin who did not write the code reviews each pull request the crew opens, and merges it when every finding is addressed and the tests pass. This includes merges that deploy by themselves, unless you asked to be pinged first.
+- A Deyvin who did not write the code reviews each pull request the crew opens, and merges it when every finding is addressed and the tests pass. This includes merges that deploy by themselves, unless you asked to be pinged first or the deploy would do something destructive or irreversible.
 
 ### Changed
 - One spec is now one GitHub issue and one pull request. Solene's specs are shorter and written to be the issue text.
 - Implementing a spec includes opening its pull request. Branches always start from `main`.
-- Commits and pull requests carry no AI attribution.
+- Commits and pull requests carry no AI attribution. The shared settings now also turn off the lines Claude Code adds by default. **Run setup again on each machine** to apply this, as described in the README.
 
 ### Removed
 - Tickets. Existing files in `.agents/tickets/` stay as history.
