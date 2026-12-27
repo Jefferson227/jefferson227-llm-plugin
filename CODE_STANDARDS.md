@@ -6,7 +6,7 @@ Based on the existing code. There is no linter or formatter config, so match the
 
 - **Compatibility:** Python 3.9 or later, standard library only.
 - **Structure:** scripts have a module docstring with usage and exit codes, small functions, and a `main()` that returns the exit code. Constants are `UPPER_CASE` at the top, compiled regular expressions included.
-- **Naming:** full words in `snake_case`, classes in `PascalCase`. No single-letter names outside short comprehensions.
+- **Naming:** full words in `snake_case`, classes in `PascalCase`. No single-letter names, except in short comprehensions and `i` for an index.
 - **Formatting:** four spaces, double quotes, lines up to 100 characters, trailing commas in multi-line literals.
 - **Files:** `pathlib.Path`, and `encoding="utf-8"` when reading or writing repository files.
 - **Errors:** raise the script's own `Failure` for expected problems and catch it in `main()`. Print `error: …` to stderr. Never swallow an exception.
