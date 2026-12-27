@@ -11,6 +11,7 @@ Claude Code puts the plugin name in front of every agent and skill.
 | Agent | Role |
 |---|---|
 | `crew227:solene` | Solution Architect: designs, writes specs, publishes each one as a GitHub issue |
+| `crew227:denise` | Designer: designs how screens look and feel, as HTML mockups, and reviews the built UI |
 | `crew227:deyvin` | Developer: implements each spec in one pull request, reviews code, merges reviewed pull requests, writes wiki pages |
 | `crew227:dede` | DevOps Engineer: deploys `main` and manages the cloud service |
 
@@ -29,10 +30,10 @@ Put `[no-agent]` anywhere in a prompt to have plain Claude answer it. The next p
 
 One spec is one GitHub issue and one pull request.
 
-1. Solene writes the spec and publishes it as an issue. You approve it.
+1. Solene writes the spec and publishes it as an issue. If it adds or visibly changes a screen, Denise adds a design with mockups you can open in a browser. You approve both together. For purely visual work there is only a design.
 2. Deyvin implements it on a branch from `main` and opens the pull request.
-3. A second Deyvin, who did not write the code, reviews it on GitHub. The author addresses every finding.
-4. The reviewer merges when nothing is left open and the tests pass.
+3. A second Deyvin, who did not write the code, reviews it on GitHub. The author addresses every finding. If the change is visible in the UI, Denise also compares it with the design. A mismatch must be resolved; polish is optional.
+4. The reviewer merges when nothing is left open, Denise has approved any UI change, and the tests pass.
 5. Dedé deploys, once you approve. Where merging to `main` deploys by itself, the merge is the deploy. You are asked first only if it would do something destructive or irreversible, such as a migration that drops data.
 
 To be asked before every merge or deployment, say so. A standing request is saved in `.agents/memory/`. You are also asked when a repository rule needs a human, or when author and reviewer disagree.
@@ -43,12 +44,15 @@ The crew keeps its files in the repository it works on:
 |---|---|
 | `CODE_STANDARDS.md` | Standards for each language, written before the first code change and based on the existing code |
 | `.agents/specs/` | The specs |
+| `.agents/design/` | The design system, and a design document and mockups for each change to the UI |
 | `.agents/memory/` | Short notes shared by all agents across sessions |
 | `.agents/devops/` | Deployment profile and log |
 
 ## Install
 
 Needs macOS or Linux, `git`, `python3` (3.9 or later) and [Claude Code](https://code.claude.com/docs).
+
+Denise takes screenshots with Playwright, which also needs Node.js and Chrome. Without them she still designs, and reviews the UI from the code.
 
 ```bash
 claude plugin marketplace add Jefferson227/jefferson227-llm-plugin
