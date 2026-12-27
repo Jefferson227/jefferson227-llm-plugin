@@ -2,6 +2,15 @@
 
 Every pull request adds a section here, newest first. The format is described in the [README](README.md#changing-this-repository).
 
+## [0.6.0] - 2026-12-27
+### Added
+- Agent `crew227:denise`, a Designer. She writes a design document and HTML mockups to `.agents/design/` before a screen is built, and looks after the project's design system.
+- Denise reviews every crew pull request that visibly changes the UI. It is merged only after she approves; her polish findings do not block.
+- A test that every agent and the README name the whole crew.
+
+### Changed
+- Solene designs how something is built, and Denise how it looks and feels. You approve the spec and the design together.
+
 ## [0.5.0] - 2026-12-20
 ### Added
 - Deyvin writes `CODE_STANDARDS.md` in a repository before changing its code, based on the existing code.
